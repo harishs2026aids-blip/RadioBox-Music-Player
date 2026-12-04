@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RadioBox Music Player</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #202040;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .player {
+            background: #393966;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #00e6b8;
+        }
+
+        button {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #008f72;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="player">
+
+        <h1>🎵 RadioBox</h1>
+        <p>Online Music Player</p>
+
+        <h3 id="nowPlaying">Select a Track</h3>
+
+        <audio id="song1">
+            <source src="C:\Users\sanji\Downloads\_Vattara_Wanted_Rowdy_Song_Ringtone_(by Fringster.com).mp3" type="audio/mpeg">
+        </audio>
+
+        <audio id="song2">
+            <source src="C:\Users\sanji\Downloads\Vazhithunai Dragon Song Ringtone Download - MobCup.Com.Co.mp3" type="audio/mpeg">
+        </audio>
+
+        <audio id="song3">
+            <source src="C:\Users\sanji\Downloads\Radhimaa Ringtone Download - MobCup.Com.Co.mp3" type="audio/mpeg">
+        </audio>
+
+        <button onclick="playMusic(0)">Play Song 1</button>
+        <button onclick="playMusic(1)">Play Song 2</button>
+        <button onclick="playMusic(2)">Play Song 3</button>
+
+        <br>
+
+        <button onclick="previousMusic()">⏮ Previous</button>
+        <button onclick="pauseMusic()">⏸ Pause</button>
+        <button onclick="resumeMusic()">▶ Resume</button>
+        <button onclick="nextMusic()">⏭ Next</button>
+
+    </div>
+
+    <script>
+
+        let songs = [
+            { id: "song1", name: "vattara wanted" },
+            { id: "song2", name: "vazhi thunai" },
+            { id: "song3", name: "radhima" }
+        ];
+
+        let currentIndex = -1;
+
+        function playMusic(index) {
+
+            if (currentIndex !== -1) {
+                document.getElementById(
+                    songs[currentIndex].id
+                ).pause();
+
+                document.getElementById(
+                    songs[currentIndex].id
+                ).currentTime = 0;
+            }
+
+            currentIndex = index;
+
+            let currentSong = document.getElementById(
+                songs[currentIndex].id
+            );
+
+            currentSong.play();
+
+            document.getElementById("nowPlaying").innerHTML =
+                "Now Playing: " + songs[currentIndex].name;
+        }
+
+        function pauseMusic() {
+
+            if (currentIndex !== -1) {
+                document.getElementById(
+                    songs[currentIndex].id
+                ).pause();
+
+                document.getElementById("nowPlaying").innerHTML =
+                    "Music Paused";
+            }
+        }
+
+        function resumeMusic() {
+
+            if (currentIndex !== -1) {
+                document.getElementById(
+                    songs[currentIndex].id
+                ).play();
+
+                document.getElementById("nowPlaying").innerHTML =
+                    "Now Playing: " + songs[currentIndex].name;
+            }
+        }
+
+        function nextMusic() {
+
+            if (currentIndex === -1) {
+                playMusic(0);
+            } else {
+                let nextIndex = (currentIndex + 1) % songs.length;
+                playMusic(nextIndex);
+            }
+        }
+
+        function previousMusic() {
+
+            if (currentIndex === -1) {
+                playMusic(0);
+            } else {
+                let previousIndex =
+                    (currentIndex - 1 + songs.length) % songs.length;
+
+                playMusic(previousIndex);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
